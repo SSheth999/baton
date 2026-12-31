@@ -1,0 +1,12 @@
+[package]
+name = "baton-store"
+description = "SQLite storage for single-node mode."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+baton-core.workspace = true
+
+[lints]
+workspace = true

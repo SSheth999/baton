@@ -1,0 +1,17 @@
+[package]
+name = "baton-core"
+description = "Task model, lease and fence logic, state machine. Pure and deterministic: no IO, no clock, no randomness."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Keep this list short. Anything that does IO or reads time must not appear here.
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

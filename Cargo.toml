@@ -1,0 +1,26 @@
+# Workspace root: groups the crates so they build and test together.
+[workspace]
+resolver = "3"
+members = ["crates/baton-core", "crates/baton-store", "crates/baton-server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+# Shared dependency versions. Each crate opts in with `name.workspace = true`.
+[workspace.dependencies]
+baton-core = { path = "crates/baton-core" }
+baton-store = { path = "crates/baton-store" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+proptest = "1"
+
+# Lints enforced in every crate.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# CLAUDE.md: no unwrap() or expect() outside tests (tests allowed via clippy.toml).
+unwrap_used = "deny"
+expect_used = "deny"

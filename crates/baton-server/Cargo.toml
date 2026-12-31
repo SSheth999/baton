@@ -1,0 +1,13 @@
+[package]
+name = "baton-server"
+description = "HTTP and MCP server."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+baton-core.workspace = true
+baton-store.workspace = true
+
+[lints]
+workspace = true
