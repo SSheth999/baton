@@ -7,6 +7,7 @@
 
 mod command;
 mod error;
+pub mod lease;
 mod task;
 mod types;
 

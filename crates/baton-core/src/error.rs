@@ -33,6 +33,12 @@ pub enum Error {
 
     #[error("adding this dependency would create a cycle")]
     Cycle,
+
+    /// A fence or timestamp would exceed u64. Never expected in practice,
+    /// but returned instead of wrapping, since a wrapped fence could match a
+    /// stale one again.
+    #[error("counter overflow")]
+    Overflow,
 }
 
 #[cfg(test)]

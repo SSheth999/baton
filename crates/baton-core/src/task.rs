@@ -46,6 +46,11 @@ pub struct Task {
     pub id: TaskId,
     pub description: String,
     pub status: TaskStatus,
+    /// Higher is claimed first; ties go to the lowest id. Set from outside
+    /// the state machine (later: from embedding similarity to the user's
+    /// stated preferences), and stored as an integer so every replica orders
+    /// tasks identically.
+    pub priority: u32,
     /// Current fencing token. Starts at 0, so the first claim hands out 1.
     pub fence: Fence,
     /// The most recent lease, possibly expired. `None` if never claimed.
@@ -66,6 +71,7 @@ impl Task {
             id,
             description,
             status: TaskStatus::Open,
+            priority: 0,
             fence: Fence(0),
             lease: None,
             last_checkpoint: None,
@@ -83,6 +89,7 @@ mod tests {
     fn new_task_is_open_unleased_and_unblocked() {
         let task = Task::new(TaskId(1), "write docs".into());
         assert_eq!(task.status, TaskStatus::Open);
+        assert_eq!(task.priority, 0);
         assert_eq!(task.fence, Fence(0));
         assert!(task.lease.is_none());
         assert!(task.last_checkpoint.is_none());
